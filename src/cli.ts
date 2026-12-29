@@ -15,10 +15,13 @@ if (command === "init") {
         console.error("Init failed:", err.message);
         process.exit(1);
     });
+} else if (command === "--version" || command === "-v") {
+    console.log(require("../package.json").version);
 } else if (command === "--help" || command === "-h") {
     console.log(`kokoro-tts-mcp - Cross-platform local TTS (Windows, macOS, Linux)
 
 Usage:
+  kokoro-tts-mcp --version, -v    Print the installed version
   kokoro-tts-mcp init    Set up Python environment for Kokoro TTS (one-time)
   kokoro-tts-mcp         Start MCP server (used by your MCP client)
 
